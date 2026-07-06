@@ -1,0 +1,46 @@
+{{- /*
+  day-nav.html
+  Renders a horizontal-scroll, snap-aligned date nav for the recent days.
+  Params (dict):
+    allDays    [] of day pages
+    currentDate time.Time
+    isHome     bool
+*/ -}}
+{{- $allDays := .allDays -}}
+{{- $currentDate := .currentDate -}}
+{{- $isHome := .isHome -}}
+{{- $window := default 30 .Site.Params.navWindowDays -}}
+{{- $sorted := sort $allDays "Date" "asc" -}}
+{{- $sorted := where $sorted ".Params.day" "ne" nil -}}
+{{- $visibleDays := last $window $sorted -}}
+{{- $today := now -}}
+{{- $hasMoreOlder := gt (len $sorted) $window -}}
+
+<nav class="day-nav" id="dayNav" aria-label="Day selector">
+  <div class="day-nav-track" id="dayNavTrack">
+    {{- range $visibleDays -}}
+      {{- $isActive := eq (dateFormat "2006-01-02" $.currentDate) (dateFormat "2006-01-02" .Date) -}}
+      {{- $isToday := eq (dateFormat "2006-01-02" $.currentDate) (dateFormat "2006-01-02" $today) -}}
+      <button type="button"
+              class="day-chip{{ if $isActive }} active{{ end }}{{ if $isToday }} is-today{{ end }}"
+              data-day="{{ .Params.day }}"
+              data-date="{{ dateFormat "2006-01-02" .Date }}"
+              data-url="{{ .RelPermalink }}"
+              aria-current="{{ if $isActive }}true{{ else }}false{{ end }}"
+              aria-label="Day {{ .Params.day }} &middot; {{ .Params.weekday }} &middot; {{ dateFormat "02 Jan 2006" .Date }}">
+        <span class="chip-day">{{ printf "%02d" .Params.day }}</span>
+        <span class="chip-date">{{ dateFormat "02 Jan" .Date }}</span>
+        <span class="chip-weekday">{{ .Params.weekday | default (dateFormat "Mon" .Date) }}</span>
+        {{ if $isToday }}<span class="chip-today">TODAY</span>{{ end }}
+      </button>
+    {{- end -}}
+  </div>
+  <div class="day-nav-meta">
+    <span class="day-count" id="dayCount">
+      {{- with index (sort $allDays "Date" "desc") 0 -}}
+        Day {{ .Params.day }} of {{ $.Site.Params.dayCountEstimate }}+
+      {{- end -}}
+    </span>
+    <a class="archive-link" href="{{ "/archive/" | relURL }}">Archive &rarr;</a>
+  </div>
+</nav>

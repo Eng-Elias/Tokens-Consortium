@@ -1,0 +1,54 @@
+{{- $chars := .Site.Data.characters -}}
+{{- $charByKey := dict -}}
+{{- range $chars -}}
+  {{- $charByKey = merge $charByKey (dict .key .) -}}
+{{- end -}}
+
+<section class="briefing" aria-labelledby="briefing-title-{{ .Params.day }}">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="kicker">
+      <span class="dot"></span><span class="bar"></span>
+      <span>MISSION DAY {{ printf "%03d" .Params.day }}</span>
+      {{ if .Params.papers }}<span class="kicker-meta">&middot; {{ len .Params.papers }} {{ if eq (len .Params.papers) 1 }}PAPER{{ else }}PAPERS{{ end }}</span>{{ end }}
+    </div>
+
+    <h1 class="h-display h-day" id="briefing-title-{{ .Params.day }}">{{ .Title }}</h1>
+
+    <div class="row">
+      <span class="date">{{ .Params.weekday }} &middot; {{ dateFormat "02 January 2006" .Date }}</span>
+      <span class="callsign" aria-label="Day count">DAY {{ printf "%03d" .Params.day }} / {{ $.Site.Params.dayCountEstimate }}+</span>
+    </div>
+
+    {{ with .Params.recap }}
+    <div class="label">RECAP</div>
+    <div class="recap">{{ . }}</div>
+    {{ end }}
+
+    {{ with .Params.papers }}
+    <div class="label">CITED IN TODAY</div>
+    <div class="papers papers-{{ len . }}">
+      {{- range . -}}
+        {{ partial "paper-card.html" (dict "paper" .) }}
+      {{- end -}}
+    </div>
+    {{ end }}
+
+    {{ with .Params.overview }}
+    <div class="label">BRIEFING</div>
+    <div class="overview" data-read-section="intro">
+      {{- range (split . "\n\n") -}}
+        <p>{{ . | safeHTML }}</p>
+      {{- end -}}
+    </div>
+    {{ end }}
+
+    <div class="listen-row">
+      <button class="icon-btn event-listen" type="button" data-listen="intro" aria-label="Listen to briefing">
+        <span class="icon" aria-hidden="true">&#9654;</span>
+        <span>Listen to briefing</span>
+      </button>
+      <span class="hint">Press <strong>R</strong> to read the visible section</span>
+    </div>
+  </div>
+</section>

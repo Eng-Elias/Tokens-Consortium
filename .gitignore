@@ -1,0 +1,48 @@
+# Hugo output
+orbital-live/public/
+orbital-live/resources/
+
+# Go
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Local Hugo binary (Windows-specific; VPS uses apt-installed Hugo)
+.omo/
+*.hugo.exe
+
+# Node / npm / tooling
+node_modules/
+*.log
+npm-debug.log*
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test artifacts
+_check*
+_*.js
+!orbital-live/static/js/
+
+# Build outputs
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Local prototypes (archived in parent dir)
+prototypes/
+
+orbital-live/.hugo_build.lock

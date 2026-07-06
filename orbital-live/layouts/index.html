@@ -1,0 +1,20 @@
+{{- define "main" -}}
+  {{- $latest := "" -}}
+  {{- range sort .Site.Pages "Date" "desc" -}}
+    {{- if not $latest -}}
+      {{- if eq (substr .File.BaseFileName 0 5) "2026-" -}}
+        {{- $latest = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $latest -}}
+    {{- $latest.Render "single" -}}
+  {{- else -}}
+    <article class="day day-empty">
+      <div class="inner">
+        <h1 class="h-display h-day">No signal yet</h1>
+        <p class="recap">The channel will open when Hermes publishes the first day. The protocol is patient.</p>
+      </div>
+    </article>
+  {{- end -}}
+{{- end -}}

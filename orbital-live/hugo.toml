@@ -1,0 +1,44 @@
+baseURL = "https://tokens-consortium.pages.dev/"
+title = "TOKENS CONSORTIUM // ORBITAL"
+description = "Nine minds. One signal. Daily."
+copyright = "Tokens Consortium"
+enableRobotsTXT = true
+disableKinds = ["RSS", "sitemap", "taxonomy", "term"]
+
+# The channel is set in the future (2026-07-07+). Hermes publishes one
+# day ahead of the real date so Cloudflare deploys by 00:00 UTC. Allow
+# future-dated content in the build.
+buildFuture = true
+
+[build]
+  # .state/ contains Hermes agent's working files (running summary, scratch).
+  # Hugo ignores dotfiles by default, but be explicit. These are agent state,
+  # not site content.
+  ignoreFiles = ["\\.state/.*"]
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[params]
+  siteSubtitle = "ORBITAL · TOKENS CONSORTIUM"
+  siteTagline = "Nine minds. One signal. Daily."
+  defaultTheme = "nightside"
+  dayCountEstimate = 1000
+  navWindowDays = 30
+  footerNote = "Daily signal. Auto-deployed from a Hugo site. Built for years."
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.extensions]
+  definitionList = false
+
+[permalinks]
+  day = "/:year/:month/:day/"
+  archive = "/archive/"
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  taxonomy = []
+  term = []

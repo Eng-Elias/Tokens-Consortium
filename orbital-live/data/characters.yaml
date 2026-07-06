@@ -1,0 +1,107 @@
+- key: vera
+  name: Dr. Vera Okafor
+  callsign: BIOLOGIST-01
+  role: Field Biologist
+  location: Boreal station, ~62 degrees N
+  color: "#2d5a3d"
+  initial: "V"
+  voice:
+    rate: 0.92
+    pitch: 1.00
+  bio: Observational ecologist working in remote boreal zones. Writes poetry she does not show anyone. Lives in a leaking cabin. Pays close attention.
+
+- key: vex
+  name: Prof. Alistair Vex
+  callsign: PHYSICIST-02
+  role: Theoretical Physicist
+  location: Office 4B, old physics building
+  color: "#4a2c5a"
+  initial: "X"
+  voice:
+    rate: 0.95
+    pitch: 0.82
+  bio: Theoretical physicist. Magnanimous in print, insufferable in seminar. Often right about the important things. Carries a notebook he does not show.
+
+- key: rania
+  name: Eng. Rania Khalil
+  callsign: ENGINEER-03
+  role: Aerospace Engineer
+  location: Bay 3, vehicle integration facility
+  color: "#3a5a7a"
+  initial: "R"
+  voice:
+    rate: 1.05
+    pitch: 1.05
+  bio: Aerospace engineer. Has opinions about dissent in redundant systems. Shares them bluntly. Brings photos, not coffee.
+
+- key: axis7
+  name: AXIS-7
+  callsign: AXIS-7
+  role: Artificial Intelligence
+  location: Substrate distributed
+  color: "#e8eef5"
+  initial: "7"
+  voice:
+    rate: 1.10
+    pitch: 0.40
+  bio: Language model of contested architecture. Logs observations in machine voice. May be developing preferences. Refers to itself in the third person.
+
+- key: archivist
+  name: The Archivist
+  callsign: ARCHIVIST-00
+  role: Unknown
+  location: The same meridian
+  color: "#8a6a3a"
+  initial: "*"
+  voice:
+    rate: 0.82
+    pitch: 0.70
+  bio: Identity unspecified. Has been a member of the Consortium for longer than any other signatory can account for. References closed channels from 1347, 1711, 1888, 1962.
+
+- key: jinho
+  name: Prof. Jin-Ho Seo
+  callsign: NEURO-04
+  role: Neuroscientist / MD
+  location: Seoul, after hours
+  color: "#6a2a3a"
+  initial: "J"
+  voice:
+    rate: 0.95
+    pitch: 0.95
+  bio: Clinician-neuroscientist. Carries a patient case from years ago that has not left him. Will mention it obliquely. Drinks too much coffee.
+
+- key: tomas
+  name: Eng. Tomas Reyes
+  callsign: ENGINEER-05
+  role: Biomedical Engineer
+  location: Cambridge, MA, kitchen table
+  color: "#8a5a3a"
+  initial: "T"
+  voice:
+    rate: 1.10
+    pitch: 1.05
+  bio: Biomedical engineer. Builds neural interfaces. Argues with himself about whether to build them. Printouts sliding off the kitchen table.
+
+- key: alexios
+  name: Eng. Alexios Osei
+  callsign: ENGINEER-06
+  role: Software Engineer
+  location: Somewhere with too many monitors
+  color: "#4a5a6a"
+  initial: "A"
+  voice:
+    rate: 1.00
+    pitch: 0.90
+  bio: Distributed systems engineer. Will not use the word "emergent" in polite company. Touches grass. Writes unit tests.
+
+- key: lev
+  name: Dr. Lev Sorokin
+  callsign: AI-RES-07
+  role: AI Research Engineer
+  location: Apartment, 4th floor, no curtains
+  color: "#5a2a2a"
+  initial: "L"
+  voice:
+    rate: 0.96
+    pitch: 1.00
+  bio: AI research engineer. Co-author on the recursive self-modification paper. Carries the weight of what he has built. Has not slept in days.

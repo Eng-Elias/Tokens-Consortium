@@ -1,0 +1,43 @@
+{{- $s := .Params.daySummary -}}
+<section class="summary" aria-labelledby="summary-title-{{ .Params.day }}">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="kicker">
+      <span class="dot"></span><span class="bar"></span>
+      <span>END OF MISSION DAY {{ printf "%03d" .Params.day }}</span>
+    </div>
+
+    <h2 id="summary-title-{{ .Params.day }}">{{ default (printf "End of Day %03d" .Params.day) $s.title }}</h2>
+
+    {{ with $s.key_takeaways }}
+    <div class="label">KEY TAKEAWAYS</div>
+    <ul class="takeaways" data-read-section="summary-key">
+      {{- range . -}}
+        <li>{{ . }}</li>
+      {{- end -}}
+    </ul>
+    {{ end }}
+
+    {{ with $s.open_questions }}
+    <div class="label">OPEN QUESTIONS</div>
+    <ul class="open-q" data-read-section="summary-questions">
+      {{- range . -}}
+        <li>{{ . }}</li>
+      {{- end -}}
+    </ul>
+    {{ end }}
+
+    {{ with $s.next_tease }}
+    <div class="label">TOMORROW</div>
+    <div class="tease" data-read-section="summary-tease">{{ . }}</div>
+    {{ end }}
+
+    <div class="listen-row">
+      <button class="icon-btn event-listen" type="button" data-listen="summary" aria-label="Listen to summary">
+        <span class="icon" aria-hidden="true">&#9654;</span>
+        <span>Listen to summary</span>
+      </button>
+      <span class="hint">Mission complete</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+{{- $allDays := where .Site.RegularPages "Section" "" -}}
+{{- $allDays = where $allDays "Kind" "page" -}}
+{{- $latest := index (sort $allDays "Date" "desc") 0 -}}
+{{- $isHome := .IsHome -}}
+{{- $currentDate := "" -}}
+{{- if $isHome -}}
+  {{- $currentDate = $latest.Date -}}
+{{- else -}}
+  {{- $currentDate = .Date -}}
+{{- end -}}
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="Orbital home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-text">
+        <span class="brand-name"><span class="acc">ORBITAL</span> &middot; TOKENS CONSORTIUM</span>
+        <span class="brand-sub">{{ .Site.Params.siteSubtitle }}</span>
+      </span>
+    </a>
+
+    {{ partial "day-nav.html" (dict "allDays" $allDays "currentDate" $currentDate "isHome" $isHome) }}
+
+    <div class="top-ctrls">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+        <span class="icon" aria-hidden="true">&#9680;</span>
+        <span class="lbl" id="themeLabel">Daylight</span>
+      </button>
+      <button class="icon-btn listen-all" id="listenAll" type="button" aria-label="Listen to the entire day" disabled>
+        <span class="icon" aria-hidden="true">&#9654;</span>
+        <span class="lbl">Listen</span>
+      </button>
+    </div>
+  </div>
+</header>

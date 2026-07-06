@@ -1,0 +1,26 @@
+{{- define "main" -}}
+  <article class="day" data-day="{{ .Params.day }}" data-date="{{ dateFormat "2006-01-02" .Date }}" data-weekday="{{ .Params.weekday }}">
+
+    {{ partial "intro-card.html" . }}
+
+    {{ if .Params.events }}
+    <div class="section-head" id="events-title-{{ .Params.day }}">
+      <div class="label">
+        <span class="beacon" aria-hidden="true"></span>
+        <span>TRANSMISSIONS</span>
+      </div>
+      <div class="line" aria-hidden="true"></div>
+      <span class="meta">{{ len .Params.events }} EVENTS</span>
+    </div>
+
+    <div class="events-list">
+      {{- range $i, $e := .Params.events -}}
+        {{ partial "event-card.html" (dict "event" $e "dayNum" $.Params.day "index" $i) }}
+      {{- end -}}
+    </div>
+    {{ end }}
+
+    {{ partial "summary-card.html" . }}
+
+  </article>
+{{- end -}}

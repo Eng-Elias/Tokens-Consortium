@@ -1,0 +1,20 @@
+{{- /*
+  paper-card.html
+  Renders a single paper card. Expects .paper to be a dict with id, title, authors, venue, why.
+*/ -}}
+{{- $p := .paper -}}
+<article class="paper-card">
+  <div class="paper-id">
+    <span class="paper-id-tag">arXiv</span>
+    <span class="paper-id-num">{{ $p.id }}</span>
+  </div>
+  {{ with $p.title }}<div class="paper-title">{{ . }}</div>{{ end }}
+  {{ if or $p.authors $p.venue }}
+  <div class="paper-byline">
+    {{ with $p.authors }}<span class="paper-authors">{{ . }}</span>{{ end }}
+    {{ with $p.venue }}<span class="paper-venue">{{ . }}</span>{{ end }}
+  </div>
+  {{ end }}
+  {{ with $p.why }}<div class="paper-why">{{ . }}</div>{{ end }}
+  <a class="paper-link" href="https://arxiv.org/abs/{{ $p.id }}" target="_blank" rel="noopener">View on arXiv &rarr;</a>
+</article>

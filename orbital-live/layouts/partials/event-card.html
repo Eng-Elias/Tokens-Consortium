@@ -1,0 +1,64 @@
+{{- $chars := $.Site.Data.characters -}}
+{{- $charByKey := dict -}}
+{{- range $chars -}}
+  {{- $charByKey = merge $charByKey (dict .key .) -}}
+{{- end -}}
+{{- $ev := .event -}}
+{{- $dayNum := .dayNum -}}
+{{- $index := .index -}}
+
+<article class="event" data-event-id="{{ $ev.id }}" data-read-section="event" data-read-index="{{ $index }}">
+  <header class="event-head" role="button" tabindex="0" aria-expanded="false" aria-controls="body-{{ $ev.id }}">
+    <div class="event-row1">
+      <span class="event-time">{{ $ev.timestamp }}</span>
+      <span class="event-loc" title="{{ $ev.location }}">{{ $ev.location }}</span>
+      <div class="event-title"><h3 class="h-event">{{ $ev.title }}</h3></div>
+    </div>
+    <div class="event-row2">
+      <div class="participants" aria-label="Participants">
+        {{- range $ev.participants -}}
+          {{- $c := index $charByKey . -}}
+          {{- if $c -}}
+            <span class="avatar" style="--char-color:{{ $c.color }}" title="{{ $c.name }} &middot; {{ $c.callsign }}">{{ $c.initial }}</span>
+          {{- end -}}
+        {{- end -}}
+      </div>
+      <div class="event-summary">{{ $ev.summary }}</div>
+      <div class="event-actions">
+        <button class="event-toggle" type="button" data-toggle="event" aria-label="Toggle transcript">
+          <span class="toggle-text">Expand</span>
+          <span class="chev" aria-hidden="true">&#9662;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="event-body" id="body-{{ $ev.id }}" role="region" aria-label="Transcript">
+    <div class="transcript">
+      {{- range $ev.transcript -}}
+        {{- $c := index $charByKey .character -}}
+        {{- if not $c -}}
+          {{- $c = dict "name" .character "color" "#888" "initial" "?" "callsign" "" -}}
+        {{- end -}}
+        <div class="line" data-read-line="{{ .character }}" data-read-char="{{ .character }}">
+          <span class="line-avatar" style="--char-color:{{ $c.color }}" aria-hidden="true">{{ $c.initial }}</span>
+          <div class="line-body">
+            <div class="line-meta">
+              <span class="line-name" style="color:{{ $c.color }}">{{ $c.name }}</span>
+              {{ with $c.callsign }}<span class="line-cs">{{ . }}</span>{{ end }}
+              <span class="line-type">{{ .type }}</span>
+            </div>
+            <div class="line-text">{{ .text | safeHTML }}</div>
+          </div>
+        </div>
+      {{- end -}}
+
+      <div class="event-listen-row">
+        <button class="event-listen" type="button" data-listen="event" data-event-id="{{ $ev.id }}" aria-label="Listen to this event">
+          <span class="icon" aria-hidden="true">&#9654;</span>
+          <span>Listen to this event</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</article>

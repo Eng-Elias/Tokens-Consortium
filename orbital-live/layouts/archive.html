@@ -1,0 +1,51 @@
+{{- define "main" -}}
+  {{- $allDays := where .Site.RegularPages "Section" "" -}}
+  {{- $allDays = where $allDays "Kind" "page" -}}
+  {{- $sorted := sort $allDays "Date" "asc" -}}
+
+  <article class="archive-page">
+    <header class="archive-head">
+      <div class="kicker">
+        <span class="dot"></span><span class="bar"></span><span>ARCHIVE &middot; ALL DAYS</span>
+      </div>
+      <h1 class="h-display h-day">The full signal</h1>
+      <p class="archive-blurb">
+        Every day of the channel, oldest to newest. {{ len $sorted }} day{{ if ne (len $sorted) 1 }}s{{ end }} so far. The signal is the signal. The channel is, in the careful language of the Archivist, the older shape.
+      </p>
+    </header>
+
+    <div class="archive-by-year">
+      {{- $currentYear := "" -}}
+      {{- $total := len $sorted -}}
+      {{- range $i, $d := $sorted -}}
+        {{- $y := dateFormat "2006" $d.Date -}}
+        {{- if ne $y $currentYear -}}
+          {{- if gt (len $currentYear) 0 -}}
+            </ol></section>
+          {{- end -}}
+          {{- $yCount := 0 -}}
+          {{- range $sorted -}}
+            {{- if eq (dateFormat "2006" .Date) $y -}}
+              {{- $yCount = add $yCount 1 -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $currentYear = $y -}}
+          <section class="archive-year">
+            <h2 class="archive-year-h">{{ $y }} <span class="archive-year-count">{{ $yCount }} day{{ if ne $yCount 1 }}s{{ end }}</span></h2>
+            <ol class="archive-list">
+        {{- end -}}
+        <li>
+          <a class="archive-row" href="{{ $d.RelPermalink }}">
+            <span class="archive-day-num">Day {{ printf "%03d" $d.Params.day }}</span>
+            <span class="archive-date">{{ dateFormat "02 Jan" $d.Date }}</span>
+            <span class="archive-weekday">{{ $d.Params.weekday }}</span>
+            <span class="archive-title">{{ $d.Title }}</span>
+          </a>
+        </li>
+        {{- if eq (add $i 1) $total -}}
+          </ol></section>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  </article>
+{{- end -}}
