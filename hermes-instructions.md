@@ -197,6 +197,22 @@ _2-4 sentence summary of Day 2_
 
 **Important:** this file is in `.state/` which is gitignored at the public level (it's agent state, not part of the site). But the user may want to commit it for recovery. Ask the user, or default to: commit it, it is small.
 
+### Step 2.6: Read the used-papers registry
+
+**The used-papers registry** is at `orbital-live/.state/used-papers.md`. It tracks every arXiv paper ID that has already been discussed in the channel. You read it **before fetching new papers** to avoid duplicates.
+
+**What it contains:**
+- A flat list of every used paper ID (inside a fenced code block, one per line, easy to grep and parse)
+- A "By Day" section with the title and a one-line editorial note for each paper
+
+**How to use it:**
+1. Read the file
+2. Extract every paper ID from the flat list (the code block under "All Paper IDs")
+3. When you build your arXiv queries in Step 3, **exclude** every used ID. The simplest way is to post-filter the arXiv results: if any returned entry's `<id>` matches a used ID, skip it.
+4. **A paper may be RE-referenced** in conversation or summary text (characters can cite, quote, or react to old papers). That is fine. The registry prevents a paper from being re-introduced as a **new "Cited in this entry" paper** in the intro. Once used, a paper has been used.
+
+**Backup approach (if the registry is missing):** if `used-papers.md` does not exist, log a warning and proceed without deduplication. The kickoff is responsible for creating the initial registry with the Day 1 papers pre-populated.
+
 ### Step 3: Fetch three real arXiv papers
 
 You need **1, 2, or 3 real papers** from arXiv. The existing files use 2 papers; you can use 1 on a "quiet day" or 3 if the news is rich. **All papers must be real, findable on arXiv.org, with valid IDs.**
@@ -245,6 +261,25 @@ The day has this structure:
 
 Save at `orbital-live/content/YYYY-MM-DD.md` with the format from Section 7 below.
 
+### Step 5.5: Update the used-papers registry
+
+**After saving the day file**, update `orbital-live/.state/used-papers.md` with today's papers. The registry has two parts:
+
+**1. The flat list** (inside a code block under "All Paper IDs"). Add today's paper IDs, one per line, in order. **Do not duplicate** an ID that is already in the list. If a paper ID already appears, skip it. Keep the list deduplicated.
+
+**2. The "By Day" section.** Add a new entry for today with the format:
+
+```markdown
+### Day NNN — YYYY-MM-DD — <title>
+
+- `<paper-id>` — <paper-title>
+  _<one-line editorial note in the channel's voice>_
+```
+
+One bullet per paper. If a paper was already used on a prior day, it is already listed and you only add a new bullet if the paper is being formally re-introduced (which the dedup rule prevents, so this is rare).
+
+**3. Update the header date.** Change the `_Updated:_` line at the top of the file to today's date and day number.
+
 ### Step 6: Verify the build
 
 ```bash
@@ -264,7 +299,7 @@ Fix and rebuild. **Do not push if the build fails.**
 
 ```bash
 cd <repo root>
-git add orbital-live/content/YYYY-MM-DD.md orbital-live/.state/summary.md
+git add orbital-live/content/YYYY-MM-DD.md orbital-live/.state/summary.md orbital-live/.state/used-papers.md
 git commit -m "Day NNN — <title>"
 git push origin main
 ```
