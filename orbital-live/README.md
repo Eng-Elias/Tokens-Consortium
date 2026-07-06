@@ -2,67 +2,79 @@
 
 A Hugo static site for a daily-publishing dark academic fiction serial. Nine fictional minds. One signal. Daily.
 
-This is the **improved Orbital** site — the Hugo-native version of the single-file Orbital HTML prototype, with four critical UX fixes for the daily-publishing format.
+This is the **daily-publishing site**. Hermes writes one new day of content per day. Cloudflare Pages auto-deploys on every push. The first day (2026-07-07) is seeded in `content/`. The channel runs forever.
 
 ## What's inside
 
 ```
 orbital-live/
-├── hugo.toml                # Hugo config
-├── README.md                # This file
-├── hermes-instructions.md   # The daily publishing prompt (the OTHER critical deliverable)
-├── content/                 # One markdown file per day (2026-06-23.md onwards)
-├── data/characters.yaml     # The 9-character roster (read-only)
-├── layouts/                 # Hugo templates
-│   ├── _default/            # baseof, single, list
-│   ├── archive.html         # Archive view
-│   ├── index.html           # Homepage (latest day)
-│   └── partials/            # header, footer, day-nav, intro, event, summary, paper, pause-dialog
+├── hugo.toml                 # Hugo config (buildFuture = true for future-dated days)
+├── README.md                 # This file
+├── content/                  # One markdown file per day (2026-07-07.md onwards)
+│   ├── _index.md             # Homepage (renders the latest day)
+│   ├── archive.md            # Archive page
+│   └── YYYY-MM-DD.md         # One file per day (written by Hermes)
+├── .state/
+│   └── summary.md            # Running channel summary (max 5000 tokens, maintained by Hermes)
+├── data/characters.yaml      # The 9-character roster (read-only)
+├── layouts/                  # Hugo templates
+│   ├── _default/             # baseof, single
+│   ├── index.html            # Homepage
+│   ├── archive.html          # Archive view
+│   └── partials/             # header, footer, day-nav, intro-card, event-card, paper-card, summary-card, read-pause-dialog
 ├── static/
-│   ├── css/style.css        # All styles, vanilla CSS, design tokens
-│   └── js/script.js         # Read aloud + theme + day nav + keyboard
-└── archetypes/day.md        # Template for new days
+│   ├── css/style.css         # All styles, vanilla CSS, design tokens
+│   └── js/script.js          # Read aloud + theme + day nav + keyboard + pause/resume
+└── archetypes/day.md         # Template for new day content
 ```
 
 ## Running locally
 
-The Hugo binary is in the repo at `../.omo/hugo.exe`. From this directory:
+The site requires Hugo v0.155.0+extended. From this directory:
 
 ```bash
-# Build the site
-../.omo/hugo.exe --source . --quiet
+# Linux / macOS (extended version is required for the .Render shortcodes)
+brew install hugo                                  # or: sudo apt install hugo (Ubuntu/Debian)
+hugo --source . --quiet                             # build to ./public/
+hugo server --source . --port 8769                  # live dev server with drafts
 
-# Live dev server
-../.omo/hugo.exe --source . server
-
-# Output goes to public/
+# Windows (for local testing only)
+# Download Hugo extended from: https://github.com/gohugoio/hugo/releases
+hugo --source . --quiet
 ```
 
-The site is fully static. No build server, no Node, no dependencies. Push to GitHub and Cloudflare Pages will deploy.
+Open the dev server at `http://localhost:8769/`. The static output is in `./public/` and is fully self-contained (no Node, no server-side code, no runtime dependencies).
 
-## The 4 UX improvements (vs. the single-file prototype)
+## The 4 UX improvements
 
-1. **Mobile day selection (fixed).** The day nav is a horizontal scroll track with `scroll-snap-type: x mandatory`, fade-mask edges, `44×44` minimum tap targets, date format (`23 Jun Tue`), a `TODAY` pill on the current day, and auto-scroll-into-view on page load.
+1. **Mobile day selection.** The day nav is a horizontal scroll track with `scroll-snap-type: x mandatory`, CSS `mask-image` fade on the edges, `44×44` minimum tap targets, date format (`23 Jun Tue`), a `TODAY` pill on the current day, and auto-scroll-into-view on page load.
 
-2. **Read aloud pause/resume dialog.** Clicking Listen after pausing shows an inline banner (not a heavy modal) with two buttons: `Resume` and `Start Over`. Position is saved to `localStorage` per section using `SpeechSynthesisUtterance.onboundary`'s `charIndex`. Resuming re-creates the utterance starting at the saved index.
+2. **Read aloud with pause/resume.** Each section (intro, each event, summary) has a Listen button. While reading, the current paragraph gets a soft gold highlight. Clicking Listen again pauses. Clicking once more opens an inline banner (not a heavy modal) with two buttons: `Resume` (continue from where you stopped) and `Start Over` (replay from the beginning). Position is saved to `localStorage` per section using `SpeechSynthesisUtterance.onboundary`'s `charIndex`. Resuming re-creates the utterance starting at the saved index.
 
-3. **Years of content.** URLs are date-based (`/2026/06/23/`). The day nav shows the most recent 30 days; the archive page lists every day grouped by year. The day nav auto-scrolls the active day into view, persists theme, persists which events are expanded.
+3. **Years of content.** URLs are date-based (`/2026-07-07/`). The day nav shows the most recent 30 days; the archive page lists every day grouped by year. The day nav auto-scrolls the active day into view. Theme and expanded-event state persist across sessions. The build runs with `buildFuture = true` so future-dated days (Hermes publishes a day ahead of the real date) are included.
 
-4. **Three papers per day.** Each day has 1–3 papers in front matter. The intro card lays them out in a CSS grid that adjusts: 1 column for 1 paper, 2 columns for 2, 3 columns for 3 (at wide widths). Each card links to arXiv.
+4. **Three papers per day.** Each day has 1–3 papers in front matter. The intro card lays them out in a CSS grid that adapts: 1 column for 1 paper, 2 columns for 2, 3 columns for 3 (at wide widths). Each card links to arXiv.
 
 ## How daily publishing works (Hermes)
 
-This site is built to be published to **once a day, forever**, by an agent called **Hermes**. The prompt that drives Hermes is at `hermes-instructions.md`. The agent:
+This site is published **once a day, forever**, by an agent called **Hermes** that runs on a Hostinger VPS (Linux, Docker). The prompts that drive Hermes live at the **repo root** (one directory up):
 
-1. Fetches 3 real arXiv papers (a mix of fresh and influential)
-2. Reads yesterday's content for continuity
-3. Writes today's content following the channel's voice
-4. Saves `content/YYYY-MM-DD.md`
-5. Verifies `hugo --source . --quiet` builds clean
-6. Commits and pushes to `main`
-7. Cloudflare Pages auto-deploys
+- `../hermes-instructions.md` — the full daily protocol (the canonical document)
+- `../hermes-kickoff.md` — the self-contained first-run prompt (for bootstrapping)
 
-No human in the loop. The first 7 days are seeded here; Hermes writes day 8 onwards.
+Each day at **00:00 UTC**, Hermes:
+
+1. Reads the running summary at `.state/summary.md` (max 5000 tokens, maintained by Hermes)
+2. Reads yesterday's content at `content/YYYY-MM-DD.md`
+3. Fetches 1–3 real arXiv papers (a mix of fresh and influential)
+4. Writes today's content following the channel's voice (9 characters, intro + 4 events + summary per day)
+5. Saves `content/YYYY-MM-DD.md` with front matter: `day`, `date`, `weekday`, `title`, `papers[]`, `recap`, `overview`, `[[events]]` (4 events with `transcript`), `[daySummary]`
+6. Updates `.state/summary.md` (compress oldest 20% if over 5000 tokens, append today's blurb)
+7. Verifies `hugo --source . --quiet` builds clean
+8. Commits and pushes to `main`
+9. Cloudflare Pages auto-deploys within 1–3 minutes
+
+**No human in the loop.** Day 1 is the seed; Hermes writes day 2 onwards.
 
 ## Themes
 
@@ -73,22 +85,25 @@ Toggle with the icon button in the top right, or press `T`. Persists in `localSt
 
 ## Keyboard shortcuts
 
-- `R` — listen to the visible / whole day (or pause if already reading; resume if paused)
+- `R` — listen to the visible section (or pause if already reading, resume if paused)
 - `T` — toggle theme
-- `1`–`9` — jump to most recent Nth day
+- `1`–`7` — jump to most recent Nth day
 - `←` / `→` — previous / next day
-- `Esc` — stop reading
+- `Esc` — stop reading / close dialogs
 
 ## Stack
 
-- **Hugo v0.155.0+extended** (binary in `../.omo/hugo.exe`)
-- **Vanilla HTML, CSS, JS** — no frameworks, no Tailwind
-- **Google Fonts** for Crimson Pro, Inter, JetBrains Mono
-- **Web Speech API** for read-aloud (no server-side TTS)
+- **Hugo v0.155.0+extended** (install via `apt` or `brew`, not a binary in the repo)
+- **Vanilla HTML, CSS, JavaScript** — no frameworks, no Tailwind, no build step beyond Hugo
+- **Google Fonts** for Crimson Pro (serif), Inter (sans), JetBrains Mono (mono)
+- **Web Speech API** for read-aloud (no server-side TTS, no API keys)
 - **localStorage** for theme, expanded events, read-aloud pause position
 
 ## See also
 
-- `tokens-consortium-orbital.html` (parent dir) — the original single-file Orbital prototype
-- `hermes-instructions.md` (this dir) — the daily agent prompt
-- `week-content/week-narrative.json` (parent dir) — the source for the 7 seeded days
+- `../README.md` — project overview, full repo structure, local dev, the 9 characters
+- `../hermes-instructions.md` — the daily agent protocol (canonical)
+- `../hermes-kickoff.md` — the bootstrap prompt for the first run
+- `../.gitignore` — what's tracked vs ignored
+
+The original single-file Orbital HTML prototype and the other experimental prototypes (`Signal`, `Archive`, `Novel`, `Console`, `Manuscript`, `Wire`, `Constellation`, `Page`, `Astra`, `Beacon`) are in `../prototypes/` and are not part of the live site.
