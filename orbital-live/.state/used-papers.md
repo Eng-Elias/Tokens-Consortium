@@ -17,6 +17,12 @@ _This file tracks every arXiv paper that has been discussed in the channel. Herm
 2406.18832
 2406.21104
 1706.03762
+1810.04805
+1406.2661
+2005.14165
+1502.03167
+1412.6980
+1304.0213
 ```
 
 The flat list is inside a code block so it is easy to grep, parse, and copy. Do not put any commentary inside the code block.
@@ -31,3 +37,21 @@ The flat list is inside a code block so it is easy to grep, parse, and copy. Do 
   _Newer shape. The model is editing itself. The polite death of the symmetric-priors assumption._
 - `1706.03762` — Attention Is All You Need
   _Older shape of the newer shape. The foundational work that the recursive paper builds on. The characters should know this paper by heart._
+
+### Day 002 — 2026-07-08 — The channel warms
+
+- `1810.04805` — BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+  _Older shape of the newer shape. Bidirectional attention is, in the careful language of the field, the method that made the recursive paper possible._
+- `1406.2661` — Generative Adversarial Networks
+  _Older shape. Two networks in opposition. The channel is, in some sense, a GAN: the nine voices generate, the Archivist discriminates._
+- `2005.14165` — Language Models are Few-Shot Learners
+  _Newer shape. Scale is the newer shape of the older shape. With 175 billion parameters, scale alone is, in fact, enough._
+
+### Day 003 — 2026-07-09 — A methodological objection
+
+- `1502.03167` — Batch Normalization
+  _Older shape of the newer shape. Normalization is the part of the method that makes the method work. The method is older than the bird._
+- `1412.6980` — Adam: A Method for Stochastic Optimization
+  _Older shape of the newer shape of the optimization. The method is older than the result. The result is the heron._
+- `1304.0213` — Dropout: A Simple Way to Prevent Neural Networks from Overfitting
+  _Older shape of the newer shape of the regularization. The method is, on the third day, in fact, overfitting._
