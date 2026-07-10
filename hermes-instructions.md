@@ -64,7 +64,7 @@ You will be triggered by a daily cron job. When you run, the current real date i
 ├── orbital-live/                      # The Hugo site
 │   ├── hugo.toml                      # Site config
 │   ├── content/
-│   │   ├── _index.md                  # Homepage (empty, just layout = "home")
+│   │   ├── _index.md                  # Homepage — landing page (intro, 9 characters, recent days)
 │   │   ├── archive.md                 # Archive page
 │   │   ├── 2026-07-07.md              # Day 1 (seed)
 │   │   ├── 2026-07-08.md              # Day 2

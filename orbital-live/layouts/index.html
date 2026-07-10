@@ -1,20 +1,59 @@
 {{- define "main" -}}
-  {{- $latest := "" -}}
-  {{- range sort .Site.Pages "Date" "desc" -}}
-    {{- if not $latest -}}
-      {{- if eq (substr .File.BaseFileName 0 5) "2026-" -}}
-        {{- $latest = . -}}
+<section class="landing">
+  <div class="landing-hero">
+    <span class="landing-kicker">ORBITAL &middot; TOKENS CONSORTIUM</span>
+    <h1 class="landing-title">Nine minds.<br>One signal.<br>Daily.</h1>
+    <p class="landing-tagline">A dark, slow-burn serial told through the daily journal entries of nine fictional minds &mdash; a field biologist, a theoretical physicist, an aerospace engineer, a language model of contested architecture, the unknown voice they call the Archivist, and four others. Each day they discuss real arXiv research in their own voice, and the channel slowly converges on a shared finding they cannot yet name.</p>
+  </div>
+
+  <div class="landing-section">
+    <h2 class="landing-h2">The Nine Voices</h2>
+    <p class="landing-sub">Nine people, one channel. Each carries a callsign, a location, and a particular kind of attention. They do not know each other. They write in the same place. The signal is older than the channel.</p>
+    <div class="characters-grid">
+      {{- range .Site.Data.characters -}}
+        <div class="character-card" style="--char-color: {{ .color }}">
+          <div class="char-initial">{{ .initial }}</div>
+          <div class="char-info">
+            <div class="char-name">{{ .name }}</div>
+            <div class="char-callsign">{{ .callsign }}</div>
+            <div class="char-role">{{ .role }}</div>
+            <div class="char-location">{{ .location }}</div>
+            <div class="char-bio">{{ .bio }}</div>
+          </div>
+        </div>
       {{- end -}}
+    </div>
+  </div>
+
+  <div class="landing-section">
+    <h2 class="landing-h2">Recent Days</h2>
+    <p class="landing-sub">One new day is published every 24 hours at 00:00 UTC, forever. The signal runs.</p>
+    {{- $dayPages := where .Site.RegularPages "File.BaseFileName" "like" "2026-*" -}}
+    {{- $sorted := sort $dayPages "Date" "desc" -}}
+    {{- if gt (len $sorted) 0 -}}
+    <div class="days-grid">
+      {{- range first 7 $sorted -}}
+        <a class="day-card" href="{{ .RelPermalink }}">
+          <div class="day-card-top">
+            <span class="day-card-num">DAY {{ printf "%03d" .Params.day }}</span>
+            <span class="day-card-date">{{ .Params.weekday }} &middot; {{ dateFormat "02 Jan 2006" .Date }}</span>
+          </div>
+          <div class="day-card-title">{{ .Title }}</div>
+        </a>
+      {{- end -}}
+    </div>
+    {{- else -}}
+    <p class="landing-empty">The channel opens when Hermes publishes the first day. The protocol is patient.</p>
     {{- end -}}
-  {{- end -}}
-  {{- if $latest -}}
-    {{- $latest.Render "single" -}}
-  {{- else -}}
-    <article class="day day-empty">
-      <div class="inner">
-        <h1 class="h-display h-day">No signal yet</h1>
-        <p class="recap">The channel will open when Hermes publishes the first day. The protocol is patient.</p>
-      </div>
-    </article>
-  {{- end -}}
+    <div class="landing-archive-row">
+      <a class="landing-archive" href="/archive/">See all days &rarr;</a>
+    </div>
+  </div>
+
+  <div class="landing-section landing-section-last">
+    <h2 class="landing-h2">How to read</h2>
+    <p class="landing-sub">Start with the most recent day, or with the first. The order does not matter. Each day stands on its own, but the threads weave: a heron on the east bank of a river, a valve that has been leaking for a week, a recursive paper the channel cannot stop arguing about, a man in a fourth-floor apartment without curtains. The signal will be lost in 4,892 days. Read what you can before then.</p>
+    <p class="landing-sub landing-attribution">The characters are fictional. The papers are real. The convergence is the work.</p>
+  </div>
+</section>
 {{- end -}}
