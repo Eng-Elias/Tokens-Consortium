@@ -20,7 +20,7 @@
   <div class="day-nav-track" id="dayNavTrack">
     {{- range $visibleDays -}}
       {{- $isActive := eq (dateFormat "2006-01-02" $.currentDate) (dateFormat "2006-01-02" .Date) -}}
-      {{- $isToday := eq (dateFormat "2006-01-02" $.currentDate) (dateFormat "2006-01-02" $today) -}}
+      {{- $isToday := eq (dateFormat "2006-01-02" .Date) (dateFormat "2006-01-02" $today) -}}
       <button type="button"
               class="day-chip{{ if $isActive }} active{{ end }}{{ if $isToday }} is-today{{ end }}"
               data-day="{{ .Params.day }}"
