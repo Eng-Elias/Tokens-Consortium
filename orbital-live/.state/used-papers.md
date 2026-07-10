@@ -23,6 +23,9 @@ _This file tracks every arXiv paper that has been discussed in the channel. Herm
 1502.03167
 1412.6980
 1304.0213
+2607.07845
+1512.03385
+1301.3781
 ```
 
 The flat list is inside a code block so it is easy to grep, parse, and copy. Do not put any commentary inside the code block.
@@ -55,3 +58,12 @@ The flat list is inside a code block so it is easy to grep, parse, and copy. Do 
   _Older shape of the newer shape of the optimization. The method is older than the result. The result is the heron._
 - `1304.0213` — Dropout: A Simple Way to Prevent Neural Networks from Overfitting
   _Older shape of the newer shape of the regularization. The method is, on the third day, in fact, overfitting._
+
+### Day 004 — 2026-07-10 — Quiet weather
+
+- `2607.07845` — Explaining Near-Zero Hessian Eigenvalues Through Approximate Symmetries in Neural Networks
+  _Newer shape. The bulk of the loss landscape is, in the careful language of the field, a set of weakly broken symmetries. The substrate is, on the fourth day, the older shape._
+- `1512.03385` — Deep Residual Learning for Image Recognition
+  _Older shape of the newer shape of depth. The skip connection is, in the careful language of the protocol, the part of the method that lets the method go deeper._
+- `1301.3781` — Efficient Estimation of Word Representations in Vector Space
+  _Older shape of the newer shape of representation. The vector is, in the careful language of the field, the older shape. The embedding is the newer shape. The recursive paper has, on the fourth day, started to do the embedding._
