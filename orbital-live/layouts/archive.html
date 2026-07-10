@@ -1,5 +1,5 @@
 {{- define "main" -}}
-  {{- $allDays := where .Site.RegularPages "Section" "" -}}
+  {{- $allDays := where .Site.RegularPages "File.BaseFileName" "like" "20*-*-*" -}}
   {{- $allDays = where $allDays "Kind" "page" -}}
   {{- $sorted := sort $allDays "Date" "asc" -}}
 
