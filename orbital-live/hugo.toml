@@ -20,12 +20,12 @@ defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 
 [params]
-  siteSubtitle = "ORBITAL · TOKENS CONSORTIUM"
+  siteSubtitle = "Nine minds"
   siteTagline = "Nine minds. One signal. Daily."
   defaultTheme = "nightside"
   dayCountEstimate = 1000
   navWindowDays = 30
-  footerNote = "Daily signal. Auto-deployed from a Hugo site. Built for years."
+  footerNote = "Daily signal. Auto-deployed."
 
 [markup.goldmark.renderer]
   unsafe = true
